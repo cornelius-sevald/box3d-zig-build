@@ -11,6 +11,22 @@
             .url = "git+https://github.com/erincatto/box3d#30c67b5e6d0a3a66f0f506c69ce9e9e0587e3b7c",
             .hash = "N-V-__8AAH60uQAW3UGXvxPL18pkLBM0cUUTj5_4yD-1ngXX",
         },
+        // Below dependencies are only used by sample application, not the library itself.
+        .imgui = .{
+            .url = "git+https://github.com/ocornut/imgui#v1.92.7",
+            .hash = "N-V-__8AAJYGdgBRpnbvCM6TYAXaF3SAnIHIShxHtrL4uhCU",
+            .lazy = true,
+        },
+        .implot = .{
+            .url = "git+https://github.com/epezent/implot#v0.17",
+            .hash = "N-V-__8AAGOiCgBM6-ZfH8ARsHlf1T_EReo0_1sUVwuJsIiH",
+            .lazy = true,
+        },
+        .nfd = .{
+            .url = "git+https://github.com/btzy/nativefiledialog-extended.git#v1.3.0",
+            .hash = "N-V-__8AACyNCgAErIC5cqwavyBgvTjQ2buRUskn_q4Ibc4z",
+            .lazy = true,
+        },
     },
     .paths = .{
         "build.zig",

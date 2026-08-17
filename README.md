@@ -48,6 +48,16 @@ pub fn main() void {
 }
 ```
 
+## Examples
+
+This build script can also run the official examples. From this repository run:
+
+```shell
+zig build -Dtest run
+```
+
+Note that this requires you to have OpenGL, X11 and GTK3 installed on your system.
+
 ## Acknowledgements
 
 Thanks to Erin Catto for making Box3D, and thanks to Stevie Hryciw for packaging [Box2D](https://github.com/allyourcodebase/box2d) for AYC.
