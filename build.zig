@@ -273,7 +273,10 @@ pub fn build(b: *std.Build) void {
 
     const run_cmd = b.addRunArtifact(samples_exe);
     run_cmd.step.dependOn(b.getInstallStep());
-    if (b.args) |args| {
+    // Zig 0.17 removed `Build.args` in favor of `addPassthruArgs`.
+    if (@hasDecl(std.Build.Step.Run, "addPassthruArgs")) {
+        run_cmd.addPassthruArgs();
+    } else if (b.args) |args| {
         run_cmd.addArgs(args);
     }
     // TODO: don't hardcode prefix
