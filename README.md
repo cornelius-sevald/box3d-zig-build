@@ -2,12 +2,14 @@
 
 This is the [Box3D](https://box2d.org/documentation3d/) physics engine packaged for the Zig build system.
 
+Tested with Zig 0.16.0 and 0.17.1.
+
 ## Usage
 
 Add the dependency to your build.zig.zon:
 
 ```shell
-zig fetch --save git+https://github.com/cornelius-sevald/box3d.git
+zig fetch --save git+https://github.com/cornelius-sevald/box3d-zig-build
 ```
 
 Use the dependency in your build.zig:
@@ -26,24 +28,29 @@ pub fn build(b: *std.Build) void {
     const exe = b.addExecutable(.{
         // ...
     });
-    exe.root_module.addIncludePath(box3d.path("."));
     exe.root_module.linkLibrary(box3d_lib);
+
+    // Zig 0.17 removed @cImport, so translate the C headers into a module.
+    const b3 = b.addTranslateC(.{
+        .root_source_file = box3d_lib.getEmittedIncludeTree().path(b, "box3d/box3d.h"),
+        .target = target,
+        .optimize = optimize,
+    });
+    exe.root_module.addImport("box3d", b3.createModule());
 
     // ...
 }
 ```
 
-Import and use the C library:
+Import and use the library:
 
 ```zig
-const c = @cImport({
-    @cInclude("box3d/box3d.h");
-});
+const b3 = @import("box3d");
 
 pub fn main() void {
-    var worldDef = c.b3DefaultWorldDef();
-    const worldId = c.b3CreateWorld(&worldDef);
-    defer c.b3DestroyWorld(worldId);
+    var worldDef = b3.b3DefaultWorldDef();
+    const worldId = b3.b3CreateWorld(&worldDef);
+    defer b3.b3DestroyWorld(worldId);
     // ...
 }
 ```
