@@ -4,7 +4,7 @@
     // There has only been one release (v0.1.0),
     // but I'm including the latest commit (as of now).
     .version = "0.1.0-30c67b5",
-    // This is the only Zig version I have tested this with.
+    // Tested with Zig 0.16.0 and 0.17.1.
     .minimum_zig_version = "0.16.0",
     .dependencies = .{
         .box3d = .{

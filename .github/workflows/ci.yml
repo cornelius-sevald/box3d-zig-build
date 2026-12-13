@@ -12,6 +12,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        zig: ["0.16.0", "0.17.0", "0.17.1"]
 
     steps:
       - name: Check out repository
@@ -27,6 +30,8 @@ jobs:
 
       - name: Set up Zig
         uses: mlugg/setup-zig@v2
+        with:
+          version: ${{ matrix.zig }}
 
       - name: Run `build`
         run: zig build
